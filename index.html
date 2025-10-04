@@ -1,1 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastHub</title>
+  <style>
+    :root {
+      --bg-light: #f6f7f9;
+      --bg-dark: #e4e7eb;
+      --glass-bg: rgba(255,255,255,0.6);
+      --glass-dark: rgba(0,0,0,0.1);
+      --accent: #007aff; /* iOS blue */
+      --text-main: #1c1c1e;
+      --radius: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
 
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; background: var(--bg-light); overflow: hidden; }
+
+    body {
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #f8fafc 0%, #e4e7eb 100%);
+      transition: background 1s ease;
+    }
+
+    .fade {
+      animation: fadeIn 1s ease forwards;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); opacity: 1; } }
+
+    .card {
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      background-color: var(--glass-bg);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      padding: 40px;
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+      transition: all 0.6s ease;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--glass-dark);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+      transition: background 0.3s ease;
+    }
+
+    input[type="password"]:focus {
+      background: rgba(255,255,255,0.8);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 0;
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,122,255,0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,122,255,0.4);
+    }
+
+    .games-page {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #f7f9fb, #e8edf2);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease, visibility 0s linear 1s;
+    }
+
+    .games-page.active {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    .games-content {
+      text-align: center;
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      background-color: rgba(255,255,255,0.7);
+      border-radius: var(--radius);
+      padding: 50px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      max-width: 600px;
+    }
+
+    .games-content h2 {
+      font-size: 2rem;
+      margin: 0 0 10px;
+      color: var(--text-main);
+    }
+
+    .games-content p {
+      color: #666;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card fade" id="login-card">
+    <h1>Welcome to FastHub</h1>
+    <input id="password" type="password" placeholder="Enter Access Key" />
+    <button id="enter-btn">Enter</button>
+  </div>
+
+  <div class="games-page" id="games-page">
+    <div class="games-content fade">
+      <h2>Games Page</h2>
+      <p>Coming soon — stay tuned for FastHub's next update ✨</p>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('enter-btn');
+    const card = document.getElementById('login-card');
+    const games = document.getElementById('games-page');
+
+    btn.addEventListener('click', () => {
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        card.style.display = 'none';
+        games.classList.add('active');
+      }, 600);
+    });
+  </script>
+</body>
+</html>
